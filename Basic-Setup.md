@@ -29,6 +29,6 @@ This is a "Topic Component Match" trigger. You need to pick the Broker device, t
 
 At the bottom of this panel is a shortcut that performs an operation which would normally be done within the action list associated with this Trigger. It's here because 99% of the time you're going to want it, and because by doing this during trigger processing we're avoiding a race condition which could potentially change the data in the Broker device before the action would get performed. The last item here is the "Message Type". This is another field where I'm not sure what the best name is. It's a string that is a unique identifier for the kind of payload message this is. It's used to filter the messages obtained by the recipient device/script. Payloads with similar structures can use the same identifier. The Shims plugin is flexible enough that it doesn't require a unique identifier for every device. Just similar devices.
 
-That's it for setup in MQTT. Next is to configure the [[https://github.com/FlyingDiver/Indigo-Shims/releases]](Shims plugin)
+That's it for setup in MQTT. Next is to configure the [Shims plugin](https://github.com/FlyingDiver/Indigo-Shims/releases)
 
 The devices we want to create to represent the wemos1 IoT devices are all Sensor devices with values (not just on/off). So create a Shims->Value Sensor Device.
