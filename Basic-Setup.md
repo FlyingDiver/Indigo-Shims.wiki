@@ -17,3 +17,4 @@ We have one device with three useful data items in the payload. We'll create THR
 
 First, make sure that the MQTT plugin Broker devices is subscribed to the topic:
 
+[[https://github.com/FlyingDiver/WikiDocs/blob/master/Shims-Basic-1.png]]
