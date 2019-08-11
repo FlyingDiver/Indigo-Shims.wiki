@@ -46,3 +46,22 @@ Then pick the type of sensor. I've included all the ones that I did for the Masq
 Lastly, we have a key to reach a dictionary of data to be presented as additional states for the device. In this case, specifying "BME280" tells the plugin to take all the entries in this dict in the payload and make them states in the devices. 
 
 And that's it. Save the device, enable the IoT device and both plugins, and let it rip....
+
+***
+
+Here's a quick example for a device that doesn't use JSON in the payload. I think it's the Sonoff devices that report their state changes using a minimal raw payload. Something like:
+
+```
+topic = devices/RelayDevice/update 
+payload = 'ON'
+
+or
+
+topic = devices/RelayDevice/update 
+payload = 'OFF'
+```
+Everything is the same up until you create the Shims device.
+
+[[https://github.com/FlyingDiver/WikiDocs/blob/master/Shims-Basic-3.png]]
+
+In this case, the payload type is Raw and the plugin looks for a payload with a simple string value in it. If the payload string is one of 'Off', 'OFF', or '0', the sensor is set to off. Otherwise on.
