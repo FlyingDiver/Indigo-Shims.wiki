@@ -32,3 +32,17 @@ At the bottom of this panel is a shortcut that performs an operation which would
 That's it for setup in MQTT. Next is to configure the [Shims plugin](https://github.com/FlyingDiver/Indigo-Shims/releases)
 
 The devices we want to create to represent the wemos1 IoT devices are all Sensor devices with values (not just on/off). So create a Shims->Value Sensor Device.
+
+[[https://github.com/FlyingDiver/WikiDocs/blob/master/Shims-Basic-3.png]]
+
+Select the MQTT Broker device that's used for this IoT device. Enter the same Message Type you put in the Trigger. Now you need to tell the plugin where the unique identifier for this devices is, and where the state value is.
+
+The unique identifier (name) of the device is in the second component of the payload, so make sure "Topic Component" is selected, and put a 1 in the field. I was being lazy when I coded this, so I didn't convert from 0-based array counting.  :) Then put in the value that's going to be in that location that's unique for THIS device. Alternatively, the unique identifier could have been in the payload, so there's another option on the "Unique ID Location" popup. It works like we'll be doing in the next section. We're done with the Unique Identifier section.
+
+Now we tell the plugin where the state value is. It could be in the topic (unlikely) or in the payload. Select "Payload Fields" for the "State Value Location" popup. Select type JSON. Now we get to a tricky field. Go back and look at the JSON payload for this topic. The data we want is in a nested dictionary. In Python, this would be "payload['BM280"]["Temperature"]. Since there are two dictionary keys involved, the "key" to reach this data is "BM280.Temperature". Yes, this will break if there are keys in the JSON data with periods in them. I did some research, and can't find any characters that aren't allowed, so I picked something that is unlikely. My second choice was ":". If this turns out to be a problem, I'll change this to allow specifying the delimiter you're using on a case by case basis. 
+
+Then pick the type of sensor. I've included all the ones that I did for the Masquerade plugin. If you need something else, just file an issue on the GitHub page. Please specify units and hopefully an existing state image to be used.
+
+Lastly, we have a key to reach a dictionary of data to be presented as additional states for the device. In this case, specifying "BME280" tells the plugin to take all the entries in this dict in the payload and make them states in the devices. 
+
+And that's it. Save the device, enable the IoT device and both plugins, and let it rip....
