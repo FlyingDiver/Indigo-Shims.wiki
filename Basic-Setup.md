@@ -12,3 +12,8 @@ devices/wemos1/tele/SENSOR =
     "TempUnit":"F"
 }
 ```
+
+We have one device with three useful data items in the payload. We'll create THREE indigo devices, each representing one payload value. As a bonus, all three devices will have all three values as states.
+
+First, make sure that the MQTT plugin Broker devices is subscribed to the topic:
+
