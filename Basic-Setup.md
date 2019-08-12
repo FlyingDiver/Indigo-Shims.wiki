@@ -49,7 +49,7 @@ And that's it. Save the device, enable the IoT device and both plugins, and let 
 
 ***
 
-Here's a quick example for a device that doesn't use JSON in the payload. I think it's the Sonoff devices that report their state changes using a minimal raw payload. Something like:
+Here's a quick example for a device that doesn't use JSON in the payload. Something like:
 
 ```
 topic = devices/RelayDevice/update 
@@ -69,6 +69,7 @@ In this case, the payload type is Raw and the plugin looks for a payload with a 
 ***
 
 Here's an example of a more complex payload, where the device can support multiple sets of sensor values in an array.
+
 ```
 servicelocation/UUIDofTheSmappee/realtime = 
 {
@@ -95,4 +96,5 @@ servicelocation/UUIDofTheSmappee/realtime =
     ]
 }
 ```
+
 Note that both 'channelPowers' and 'voltages' are arrays of values.  If the state we want to represent is the "power" entry in the first (and only, in this example) entry in the 'channelPowers' array, then the key syntax would be "channelPowers.[0].power".  Everything else is the same as in the previous examples.
