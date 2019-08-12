@@ -71,7 +71,7 @@ In this case, the payload type is Raw and the plugin looks for a payload with a 
 Here's an example of a more complex payload, where the device can support multiple sets of sensor values in an array.
 
 ```
-servicelocation/UUIDofTheSmappee/realtime = 
+servicelocation/SmappeeID/realtime = 
 {
     "totalPower":3683,
     "totalReactivePower":751,
