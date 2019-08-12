@@ -65,3 +65,33 @@ Everything is the same up until you create the Shims device.
 [[https://github.com/FlyingDiver/WikiDocs/blob/master/Shims-Basic-3.png]]
 
 In this case, the payload type is Raw and the plugin looks for a payload with a simple string value in it. If the payload string is one of 'Off', 'OFF', or '0', the sensor is set to off. Otherwise on.
+
+***
+
+Here's an example of a more complex payload, where the device can support multiple sets of sensor values in an array.
+```
+servicelocation/UUIDofTheSmappee/realtime = 
+{
+    "totalPower":3683,
+    "totalReactivePower":751,
+    "totalExportEnergy":0,
+    "totalImportEnergy":1535076699,
+    "monitorStatus":0,
+    "utcTimeStamp":1565171048482,
+    "channelPowers":[
+        {
+            "ctInput":0,
+            "power":3683,
+            "exportEnergy":0,
+            "importEnergy":1535076699,
+            "phaseId":0,
+            "current":162
+        }
+    ],
+    "voltages":[
+        {
+            "voltage":232,"phaseId":0
+        }
+    ]
+}
+```
