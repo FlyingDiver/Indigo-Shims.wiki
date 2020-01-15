@@ -62,7 +62,7 @@ payload = 'OFF'
 ```
 Everything is the same up until you create the Shims device.
 
-[[https://github.com/FlyingDiver/WikiDocs/blob/master/Shims-Basic-3.png]]
+[[https://github.com/FlyingDiver/WikiDocs/blob/master/Shims-Basic-4.png]]
 
 In this case, the payload type is Raw and the plugin looks for a payload with a simple string value in it. If the payload string is one of 'Off', 'OFF', or '0', the sensor is set to off. Otherwise on.
 
